@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fahlil Fashion</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. VARIABLES --- */
+
+        :root {
+
+            --font-primary: "Poppins", sans-serif;
+
+            --color-text-dark: #2a1f13;
+
+            --color-text-white: #ffffff;
+
+            --color-bg-light: #FBF8F4;
+
+            --base-font-size: 15px;
+
+        }
+
+
+
+        /* --- 2. GLOBAL RESETS --- */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+            font-size: var(--base-font-size);
+
+        }
+
+
+
+        body {
+
+            font-family: var(--font-primary);
+
+            line-height: 1.65;
+
+            color: var(--color-text-dark);
+
+            background-color: var(--color-bg-light);
+
+            overflow-x: hidden;
+
+        }
+
+
+
+        /* --- 3. COMPONENTS --- */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 900px;
+            /* Moderate width for moderate images */
+
+            margin: 0 auto;
+
+        }
+
+
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+
+        }
+
+
+
+        img {
+
+            max-width: 100%;
+
+            height: auto;
+
+            display: block;
+
+        }
+
+
+
+        /* --- 4. HEADER --- */
+
+        .main-header {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            z-index: 5;
+
+            padding: 0.8rem 0;
+
+            background: transparent;
+
+        }
+
+
+
+        .brand-name {
+
+            font-size: 1.6rem;
+
+            font-weight: 700;
+
+            color: var(--color-text-white);
+
+        }
+
+
+
+        .desktop-nav {
+
+            display: none;
+
+        }
+
+
+
+        @media (min-width: 768px) {
+
+            .desktop-nav {
+
+                display: flex;
+
+            }
+
+            .mobile-menu-toggle {
+
+                display: none;
+
+            }
+
+        }
+
+
+
+        .desktop-nav a {
+
+            margin-left: 1.8rem;
+
+            font-size: 0.85rem;
+
+            text-transform: uppercase;
+
+            color: var(--color-text-white);
+
+            font-weight: 500;
+
+        }
+
+
+
+        .main-header .container {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            max-width: 1160px;
+
+        }
+
+
+
+        .mobile-menu-toggle {
+
+            font-size: 1.6rem;
+
+            color: #fff;
+
+            background: none;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+
+
+        /* Mobile Nav */
+
+        .mobile-nav {
+
+            position: fixed;
+
+            top: 0;
+
+            right: -100%;
+
+            width: 260px;
+
+            height: 100vh;
+
+            background-color: #000;
+
+            z-index: 1001;
+
+            padding: 4rem 1.5rem;
+
+            display: flex;
+
+            flex-direction: column;
+
+            transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+
+        }
+
+
+
+        .mobile-nav.active {
+
+            right: 0;
+
+        }
+
+
+
+        .mobile-menu-close {
+
+            position: absolute;
+
+            top: 1.2rem;
+
+            right: 1.2rem;
+
+            background: none;
+
+            color: #fff;
+
+            font-size: 1.4rem;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .mobile-nav a {
+
+            color: #fff;
+
+            padding: 0.7rem 0;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+            margin-bottom: 0.5rem;
+
+        }
+
+
+
+        /* --- 5. HERO SECTION --- */
+
+        .hero-section {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100vh;
+
+            background-color: #000;
+
+            z-index: 0;
+
+        }
+
+
+
+        .hero-video {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transform: translate(-50%, -50%);
+
+            z-index: -1;
+
+        }
+
+
+
+        .video-overlay {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background-color: rgba(0, 0, 0, 0.2);
+
+            z-index: 1;
+
+        }
+
+
+
+        /* --- 6. WORK SECTION --- */
+
+        .works-section {
+
+            position: relative;
+
+            margin-top: 100vh;
+
+            z-index: 10;
+
+            width: 100%;
+
+            background-color: #000;
+
+            color: #fff;
+
+            /* Extra height to accommodate the longer scroll distance */
+
+            min-height: 180vh;
+
+            padding-bottom: 4rem;
+
+        }
+
+
+
+        .work-container {
+
+            /* We want the content to be sticky or at least centrally located initially */
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            padding-top: 80px;
+
+        }
+
+
+
+        .content {
+
+            text-align: center;
+
+            margin-bottom: 4rem;
+            /* More space between text and images */
+
+            z-index: 10;
+
+            opacity: 0;
+
+        }
+
+
+
+        .section-title {
+
+            font-size: 3rem;
+
+            font-weight: 700;
+
+            color: #fff;
+
+            margin-bottom: 0.5rem;
+
+        }
+
+
+
+        .section-desc {
+
+            max-width: 600px;
+
+            margin: 0 auto;
+
+            color: #ccc;
+
+            font-size: 1.1rem;
+
+        }
+
+
+
+        /* BENTO GRID */
+
+        .images-wrapper {
+
+            flex-grow: 1;
+
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            grid-template-rows: repeat(2, 1fr);
+
+            gap: 2rem;
+
+            /* Ensure images don't overflow horizontally during spread */
+
+            overflow: visible;
+
+        }
+
+
+
+        .work-img-box {
+
+            position: relative;
+
+            border-radius: 6px;
+
+            overflow: hidden;
+
+            width: 100%;
+
+            height: 100%;
+
+        }
+
+
+
+        .work-img-box img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+        }
+
+
+
+        /* GRID PLACEMENTS */
+
+        #img1-box {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+        }
+
+        #img3-box {
+            grid-column: 2 / 3;
+            grid-row: 1 / 3;
+        }
+
+        /* Center Large */
+
+        #img2-box {
+            grid-column: 3 / 4;
+            grid-row: 1 / 2;
+        }
+
+        #img4-box {
+            grid-column: 1 / 2;
+            grid-row: 2 / 3;
+        }
+
+        #img5-box {
+            grid-column: 3 / 4;
+            grid-row: 2 / 3;
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .images-wrapper {
+
+                grid-template-columns: 1fr 1fr;
+
+                grid-template-rows: auto;
+
+            }
+
+            #img3-box {
+                grid-column: 1 / 3;
+                aspect-ratio: 16/9;
+            }
+
+            #img1-box,
+            #img2-box,
+            #img4-box,
+            #img5-box {
+                aspect-ratio: 1;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+
+    <header class="main-header" id="mainHeader">
+
+        <div class="container">
+
+            <a href="#home" class="logo-container">
+
+                <span class="brand-name">Fahlil Fashion</span>
+
+            </a>
+
+            <nav class="desktop-nav">
+
+                <a href="#work" class="nav-link">WORK</a>
+
+                <a href="#media-ig" class="nav-link">MEDIA IG</a>
+
+                <a href="#x" class="nav-link">X</a>
+
+                <a href="#about" class="nav-link">ABOUT</a>
+
+            </nav>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <nav class="mobile-nav" id="mobileNav">
+
+        <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+
+        <a href="#work" class="nav-link">WORK</a>
+
+        <a href="#media-ig" class="nav-link">MEDIA IG</a>
+
+        <a href="#media-ig" class="nav-link">IG</a>
+
+        <a href="#x" class="nav-link">X</a>
+
+        <a href="#about" class="nav-link">ABOUT</a>
+
+    </nav>
+
+
+
+    <main class="main-content-wrapper">
+
+        <section class="hero-section" id="home">
+
+            <video autoplay loop muted playsinline class="hero-video" id="heroVideo">
+
+                <source src="./lv_7208132965405150465_20251224160234.mp4" type="video/mp4">
+
+            </video>
+
+            <div class="video-overlay"></div>
+
+        </section>
+
+
+
+        <section id="work" class="content-section works-section">
+
+            <div class="container work-container">
+
+
+
+                <div class="content">
+
+                    <h2 class="section-title">MY WORK</h2>
+
+                    <p class="section-desc">
+
+                        Discover the collection that defines modern elegance.
+
+                        Each piece is a statement of bold creativity.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="images-wrapper">
+
+                    <div class="work-img-box" id="img1-box">
+
+                        <img src="img1.jpg" id="img1" class="work-img" alt="Fashion 1">
+
+                    </div>
+
+
+
+                    <div class="work-img-box" id="img3-box">
+
+                        <img src="img4.jpg" id="img3" class="work-img" alt="Fashion Center">
+
+                    </div>
+
+
+
+                    <div class="work-img-box" id="img2-box">
+
+                        <img src="img2.jpg" id="img2" class="work-img" alt="Fashion 2">
+
+                    </div>
+
+                    <div class="work-img-box" id="img4-box">
+
+                        <img src="img5.jpg" id="img4" class="work-img" alt="Fashion 4">
+
+                    </div>
+
+                    <div class="work-img-box" id="img5-box">
+
+                        <img src="img6.jpg" id="img5" class="work-img" alt="Fashion 5">
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            gsap.registerPlugin(ScrollTrigger);
+
+
+
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+
+            const mobileNav = document.getElementById('mobileNav');
+
+            const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+
+
+            if (mobileMenuToggle) {
+
+                mobileMenuToggle.addEventListener('click', () => mobileNav.classList.add('active'));
+
+                mobileMenuClose.addEventListener('click', () => mobileNav.classList.remove('active'));
+
+            }
+
+
+
+            let ctx = gsap.context(() => {
+
+
+
+                // 1. OBVIOUS "AOS" TEXT ANIMATION
+
+                // Trigger: Top 85% (Starts visible earlier in the black section)
+
+                // Duration: 1.5s (Slower/More noticeable)
+
+                // Distance: 100px (Larger movement from bottom)
+
+                gsap.fromTo(".content",
+
+                    { opacity: 0, y: 100 },
+
+                    {
+
+                        opacity: 1,
+
+                        y: 0,
+
+                        duration: 1.5,
+
+                        ease: "power2.out",
+
+                        scrollTrigger: {
+
+                            trigger: "#work",
+
+                            start: "top 85%",
+
+                            toggleActions: "play none none reverse"
+
+                        }
+
+                    }
+
+                );
+
+
+
+                // 2. DELAYED & SMOOTH IMAGE SPREAD
+
+                // Cluster State: Overlapping center, faded
+
+                const cluster = {
+
+                    left: { xPercent: 55, yPercent: 10, opacity: 0, scale: 0.8 },
+
+                    right: { xPercent: -55, yPercent: 10, opacity: 0, scale: 0.8 },
+
+                    center: { scale: 0.7, opacity: 0 },
+
+                    bottom: { yPercent: -55, opacity: 0, scale: 0.8 }
+
+                };
+
+
+
+                const tl = gsap.timeline({
+
+                    scrollTrigger: {
+
+                        trigger: "#work",
+
+                        // START: Delayed significantly. 
+
+                        // Wait until the top of the section is at 25% of the viewport (User scrolled A LOT)
+
+                        start: "top 25%",
+
+
+
+                        // END: Lasts for a full viewport height of scrolling
+
+                        end: "+=100%",
+
+
+
+                        // SCRUB: 3 (Higher number = Smoother/Laggy feel)
+
+                        scrub: 3,
+
+                    }
+
+                });
+
+
+
+                // Center Image (Appears & Grows)
+
+                tl.from("#img3-box", { ...cluster.center, duration: 1 }, 0);
+
+
+
+                // Side Images (Spread Out)
+
+                tl.from("#img1-box", { ...cluster.left, duration: 1 }, 0);
+
+                tl.from("#img2-box", { ...cluster.right, duration: 1 }, 0);
+
+
+
+                // Bottom Images (Drop Down)
+
+                tl.from("#img4-box", { ...cluster.bottom, xPercent: 35, duration: 1 }, 0);
+
+                tl.from("#img5-box", { ...cluster.bottom, xPercent: -35, duration: 1 }, 0);
+
+
+
+            }, "#work");
+
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>
